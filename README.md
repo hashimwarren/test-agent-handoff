@@ -1,36 +1,166 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Employee Directory
 
-## Getting Started
+A modern, beautifully designed employee directory application with full CRUD capabilities built with Next.js, TypeScript, Tailwind CSS, and shadcn/ui.
 
-First, run the development server:
+## ✨ Features
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+- 🎨 Beautiful, emotionally resonant UI with Tailwind CSS and shadcn/ui
+- 📱 Fully responsive design
+- 🔍 Real-time search across employees
+- ✏️ Complete CRUD operations (Create, Read, Update, Delete)
+- 🗄️ PostgreSQL database with Drizzle ORM
+- 🎭 Avatar support with fallback initials
+- 🔔 Toast notifications for user feedback
+- ⚡ Fast page loads with Next.js App Router
+- 🎯 Type-safe with TypeScript and Zod validation
+
+## 🚀 Getting Started
+
+### Prerequisites
+
+- Node.js 18+ and npm
+- A [Neon](https://neon.tech) PostgreSQL database (free tier available)
+
+### Installation
+
+1. **Install dependencies:**
+   ```bash
+   npm install
+   ```
+
+2. **Set up your database:**
+   
+   Create a free PostgreSQL database at [Neon](https://neon.tech), then copy your connection string.
+
+3. **Configure environment variables:**
+   
+   Update `.env.local` with your Neon connection string:
+   ```env
+   DATABASE_URL="postgres://USER:PASSWORD@HOST/DBNAME?sslmode=require"
+   NEXT_PUBLIC_APP_URL="http://localhost:3000"
+   ```
+
+4. **Push database schema:**
+   ```bash
+   npm run db:push
+   ```
+
+5. **Seed the database with 20 employees:**
+   ```bash
+   npm run seed
+   ```
+
+6. **Start the development server:**
+   ```bash
+   npm run dev
+   ```
+
+7. **Open your browser:**
+   
+   Navigate to [http://localhost:3000](http://localhost:3000)
+
+## 📋 Available Scripts
+
+- `npm run dev` - Start development server
+- `npm run build` - Build for production
+- `npm run start` - Start production server
+- `npm run lint` - Run ESLint
+- `npm run db:generate` - Generate Drizzle migrations
+- `npm run db:push` - Push schema to database
+- `npm run db:studio` - Open Drizzle Studio
+- `npm run seed` - Seed database with sample employees
+- `npm run typecheck` - Run TypeScript type checking
+
+## 🎨 Design Philosophy
+
+This application follows the **Spark Design Philosophy**:
+
+- **Simplicity Through Reduction** - Clean, focused interfaces
+- **Material Honesty** - Buttons feel pressable, cards feel substantial
+- **Obsessive Detail** - Every pixel matters
+- **Coherent Design Language** - Consistent visual patterns
+- **Typographic Excellence** - Clear hierarchy and readability
+- **Subtle Motion** - Purposeful animations that enhance UX
+
+## 🛠️ Tech Stack
+
+- **Framework:** Next.js 16 (App Router)
+- **Language:** TypeScript
+- **Styling:** Tailwind CSS v4
+- **UI Components:** shadcn/ui
+- **Database:** PostgreSQL (Neon)
+- **ORM:** Drizzle ORM
+- **Validation:** Zod
+- **Forms:** React Hook Form
+- **Notifications:** Sonner
+
+## 📁 Project Structure
+
+```
+employee-directory/
+├── src/
+│   ├── app/
+│   │   ├── api/
+│   │   │   └── employees/       # API routes
+│   │   ├── employees/           # Employee pages
+│   │   ├── layout.tsx           # Root layout
+│   │   └── page.tsx             # Home page
+│   ├── components/
+│   │   ├── ui/                  # shadcn components
+│   │   ├── employee-card.tsx    # Employee card component
+│   │   ├── employee-form.tsx    # Employee form
+│   │   └── search-bar.tsx       # Search component
+│   ├── lib/
+│   │   ├── db.ts                # Database client
+│   │   ├── schema.ts            # Drizzle schema
+│   │   ├── validators.ts        # Zod schemas
+│   │   └── utils.ts             # Utility functions
+│   └── scripts/
+│       └── seed.ts              # Database seeding script
+├── drizzle.config.ts            # Drizzle configuration
+├── .env.local                   # Environment variables
+└── package.json
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## 🎯 Key Features
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Employee Cards
+- Hover effects with smooth transitions
+- Quick actions (edit, delete) on hover
+- Avatar with fallback to initials
+- Department badges
+- Contact information icons
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### Search Functionality
+- Real-time search across multiple fields
+- Search by name, email, title, or department
+- Clear button for easy reset
+- Loading indicator during search
 
-## Learn More
+### Forms
+- Client-side validation with Zod
+- Error messages with animations
+- Required field indicators
+- Date picker for start dates
+- URL validation for photos
 
-To learn more about Next.js, take a look at the following resources:
+### Employee Details
+- Comprehensive profile view
+- Contact information with clickable links
+- Beautiful gradient header
+- Edit button for quick updates
+- Formatted dates
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## 🔒 Database Schema
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+The `employees` table includes:
+- Personal info (first name, last name, email)
+- Job details (title, department, start date)
+- Contact info (phone, location)
+- Bio and photo URL
+- Automatic timestamps (created/updated)
+- Indexed fields for performance
 
-## Deploy on Vercel
+---
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Built with ❤️ using Next.js and shadcn/ui
